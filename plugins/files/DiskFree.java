@@ -96,7 +96,7 @@ public class DiskFree extends Plugin {
 				
 					if ( i >0 ) {
 									
-						if ( ! disk.contains("tmpfs") && ! disk.contains("squashfs") ) {
+						if ( ! disk.contains("tmpfs") && ! disk.contains("squashfs") && ! disk.contains("AppImage") ) {
 					
 							// removes all <spaces> until we have just one <space> so we can split them
 														
