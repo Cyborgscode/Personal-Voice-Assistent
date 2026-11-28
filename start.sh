@@ -14,4 +14,4 @@ if [ -e plugins/files/WatchdogPlugin.java ]; then
 	LD_LIBRARY_PATH=/usr/lib/java:/usr/lib64:$LD_LIBRARY_PATH
 fi
 
-java  $ADD -cp "$CP:." server.PVA "startserver"  >> $HOME/.var/log/pva.log 2>> $HOME/.var/log/pva.log
+java --enable-native-access=ALL-UNNAMED $ADD -cp "$CP:." server.PVA "startserver"  >> $HOME/.var/log/pva.log 2>> $HOME/.var/log/pva.log
