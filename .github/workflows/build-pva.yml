@@ -37,10 +37,38 @@ jobs:
           # 2. Build-Zielordner gegen ZIP-Schreibfehler
           mkdir -p build_out
 
-          # 3a. Classpath: OpenCV-JAR unter Ubuntu dynamisch finden (hat dort oft Versionsnummern)
-          OPENCV_JAR=$(find /usr/share/java -name "opencv*.jar" | head -n 1)
-          echo "Gefundene OpenCV JAR: $OPENCV_JAR"
+          echo "=== 2. OpenCV Java-Bindings überprüfen ==="
+
+          sudo apt-get install -y libopencv-java
+
+          OPENCV_JAR=$(dpkg -L libopencv-java | grep -iE '\.jar$' | head -n 1)
+
+          if [ -z "$OPENCV_JAR" ] || [ ! -f "$OPENCV_JAR" ]; then
+            echo "FEHLER: OpenCV Java-JAR nicht gefunden!"
+            dpkg -L libopencv-java
+            exit 1
+          fi
+
+          echo "OpenCV JAR: $OPENCV_JAR"
+
+          echo "=== 3. OpenCV-Klassen kontrollieren ==="
+
+          if ! jar tf "$OPENCV_JAR" | grep -q '^org/opencv/core/Core.class$'; then
+            echo "FEHLER: Core.class fehlt in der OpenCV-JAR!"
+            jar tf "$OPENCV_JAR" | head -n 50
+            exit 1
+          fi
+
+          echo "OpenCV Core.class erfolgreich gefunden."
+
+          echo "=== 4. Classpath erstellen ==="
+
           SYS_CP="$OPENCV_JAR:/usr/share/java/jna.jar:/usr/share/java/sqlite-jdbc.jar:./lib/javax.activation-1.2.0.jar:./lib/javax.mail-1.6.2.jar"
+
+          # 3a. Classpath: OpenCV-JAR unter Ubuntu dynamisch finden (hat dort oft Versionsnummern)
+          #OPENCV_JAR=$(find /usr/share/java -name "opencv*.jar" | head -n 1)
+          #echo "Gefundene OpenCV JAR: $OPENCV_JAR"
+          #SYS_CP="$OPENCV_JAR:/usr/share/java/jna.jar:/usr/share/java/sqlite-jdbc.jar:./lib/javax.activation-1.2.0.jar:./lib/javax.mail-1.6.2.jar"
           
           #SYS_CP="/usr/share/java/opencv.jar:/usr/share/java/jna.jar:/usr/share/java/sqlite-jdbc.jar:./lib/javax.activation-1.2.0.jar:./lib/javax.mail-1.6.2.jar"
           
