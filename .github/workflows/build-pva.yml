@@ -24,10 +24,10 @@ jobs:
           sudo apt-get install -y libjna-java libopencv-java libxerial-sqlite-jdbc-java sqlite3 espeak mbrola wget
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
-          distribution: 'temurin'
+          distribution: 'oracle'
 
       - name: Execute Local Compile
         run: |
