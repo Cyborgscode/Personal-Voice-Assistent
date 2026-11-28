@@ -14,7 +14,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v5
         with:
-          distribution: 'oracle'
+          distribution: 'temurin'
           java-version: '25'
 
       - name: Install Native Dependencies
@@ -27,7 +27,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           java-version: '17'
-          distribution: 'oracle'
+          distribution: 'temurin'
 
       - name: Execute Local Compile
         run: |
