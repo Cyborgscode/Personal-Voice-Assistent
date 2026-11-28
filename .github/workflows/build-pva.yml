@@ -13,9 +13,6 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v5
-        with:
-          distribution: 'temurin'
-          java-version: '25'
 
       - name: Install Native Dependencies
         run: |
