@@ -12,7 +12,10 @@ jobs:
       contents: write
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          distribution: 'oracle'
+          java-version: '25'
 
       - name: Install Native Dependencies
         run: |
